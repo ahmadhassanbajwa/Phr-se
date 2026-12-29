@@ -1,4 +1,4 @@
-<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -18,6 +18,8 @@
       --accent-primary-hover: #E04422;
       --accent-secondary: #00B894;
       --accent-yellow: #FDCB6E;
+      --danger-red: #DC2626;
+      --danger-soft: #FEF2F2;
       --border-light: #E4E4E7;
       --shadow-sm: 0 4px 14px rgba(24, 24, 27, 0.05);
       --shadow-md: 0 14px 32px rgba(24, 24, 27, 0.1);
@@ -289,13 +291,23 @@
       font-weight: 700;
       font-size: 0.96rem;
       cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
       box-shadow: 0 8px 20px rgba(255, 90, 54, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
-    .btn-primary:hover {
+    .btn-primary:hover:not(:disabled) {
       background: var(--accent-primary-hover);
       transform: translateY(-2px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+      transform: none;
     }
 
     .btn-outline {
@@ -308,6 +320,10 @@
       font-size: 0.96rem;
       cursor: pointer;
       transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
     }
 
     .btn-outline:hover {
@@ -800,6 +816,141 @@
       border-color: var(--accent-primary);
     }
 
+    .spinner {
+      width: 16px;
+      height: 16px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Branded Order Status Page (Success & Failure) */
+    .status-shell {
+      max-width: 620px;
+      margin: 12px auto 0;
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 40px 34px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .status-shell::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+    }
+
+    .status-shell.is-error::before {
+      background: linear-gradient(90deg, var(--danger-red), var(--accent-primary));
+    }
+
+    .status-badge-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin-bottom: 18px;
+    }
+
+    .status-badge-brand span {
+      background: linear-gradient(135deg, #FF5A36, #FF8E53);
+      color: #fff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+    }
+
+    .status-icon {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      font-weight: 800;
+    }
+
+    .status-icon.success {
+      background: rgba(0, 184, 148, 0.14);
+      color: var(--accent-secondary);
+    }
+
+    .status-icon.error {
+      background: var(--danger-soft);
+      color: var(--danger-red);
+    }
+
+    .status-ref {
+      display: inline-block;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin: 12px 0 22px;
+    }
+
+    .receipt-box {
+      text-align: left;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.9rem;
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .receipt-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .error-detail-banner {
+      background: var(--danger-soft);
+      border: 1px solid rgba(220, 38, 38, 0.22);
+      color: #991B1B;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-size: 0.86rem;
+      text-align: left;
+      margin: 16px 0 22px;
+    }
+
+    .status-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
     /* About */
     .about-grid {
       display: grid;
@@ -1100,6 +1251,9 @@
         padding: 9px 13px;
         font-size: 0.85rem;
       }
+      .status-shell {
+        padding: 30px 20px;
+      }
     }
   </style>
 </head>
@@ -1199,12 +1353,6 @@
         </div>
       </div>
 
-      <!-- =====================================================================
-           20 STATIC PRODUCT CARDS
-           - data-images: up to 5 comma-separated image URLs
-           - data-outer, data-inner, data-upper, data-overall: ratings out of 10
-           - data-visible: "true" or "false" to control visibility
-      ====================================================================== -->
       <div class="product-grid" id="allProductsGrid">
 
         <!-- PRODUCT 1 -->
@@ -1714,16 +1862,10 @@
         <div class="panel">
           <h3 style="margin-bottom: 6px;">Order via Email</h3>
           <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
-            Your order details are sent straight to <strong>ahmadhassan59348@gmail.com</strong>.
+            Your order details are sent straight to <strong>ahmadhassan59348@gmail.com</strong> without leaving Phr se.
           </p>
 
-          <form id="orderForm" action="https://formsubmit.co/ahmadhassan59348@gmail.com" method="POST" onsubmit="handleOrderSubmit(event)">
-            <input type="hidden" name="_subject" value="New Shoe Order — Phr se Store!">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="Ordered_Items" id="hiddenOrderItems">
-            <input type="hidden" name="Total_Bill" id="hiddenOrderTotal">
-
+          <form id="orderForm" onsubmit="handleOrderSubmit(event)">
             <div class="form-group">
               <label>Full Name *</label>
               <input type="text" name="Customer_Name" id="custName" required placeholder="e.g. Bilal Ahmed">
@@ -1749,7 +1891,7 @@
               <textarea name="Delivery_Address" id="custAddress" rows="3" required placeholder="House #, Street, Sector / Area"></textarea>
             </div>
 
-            <button type="submit" class="btn-primary" style="width: 100%;">Submit Order</button>
+            <button type="submit" id="submitOrderBtn" class="btn-primary" style="width: 100%;">Submit Order</button>
           </form>
         </div>
       </div>
@@ -1782,6 +1924,11 @@
           <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 8px;">Summarizes wear balance and value so you know exactly how the pair presents on foot.</p>
         </div>
       </div>
+    </section>
+
+    <!-- PAGE 6: CUSTOMIZED PHR SE ORDER STATUS (SUCCESS / FAILURE) -->
+    <section id="page-order-status" class="page-section">
+      <div id="orderStatusContainer"></div>
     </section>
   </main>
 
@@ -1868,7 +2015,9 @@
   <div class="toast" id="toast">Updated!</div>
 
   <script>
+    const STORE_EMAIL = 'ahmadhassan59348@gmail.com';
     let cart = [];
+    let lastAttemptedOrder = null;
 
     document.addEventListener('DOMContentLoaded', () => {
       document.getElementById('yearNow').textContent = new Date().getFullYear();
@@ -2152,34 +2301,198 @@
       totalEl.textContent = 'Rs. ' + total.toLocaleString();
     }
 
-    function handleOrderSubmit(e) {
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, ch => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function buildOrderPlainText(order) {
+      return [
+        `New Order for Phr se (${order.ref})`,
+        `Name: ${order.name}`,
+        `Phone: ${order.phone}`,
+        order.email ? `Email: ${order.email}` : null,
+        `City: ${order.city}`,
+        `Address: ${order.address}`,
+        ``,
+        `Items:`,
+        ...order.items.map((i, idx) => `${idx + 1}. ${i.title} (${i.size}, Overall ${i.overall}/10) — Rs. ${i.price.toLocaleString()}`),
+        ``,
+        `Total: Rs. ${order.total.toLocaleString()}`
+      ].filter(line => line !== null).join('\n');
+    }
+
+    /* Custom Phr se Order Submission with AJAX + Failure Recovery */
+    async function handleOrderSubmit(e) {
+      e.preventDefault();
+
       if (!cart.length) {
-        e.preventDefault();
         showToast('Add at least one pair to your bag first.');
         return;
       }
 
-      const total = cart.reduce((sum, i) => sum + i.price, 0);
-      const summary = cart.map((i, idx) =>
-        `${idx + 1}. ${i.title} (${i.size}, Overall ${i.overall}/10) — Rs. ${i.price.toLocaleString()}`
-      ).join(' | ');
-
-      document.getElementById('hiddenOrderItems').value = summary;
-      document.getElementById('hiddenOrderTotal').value = `Rs. ${total.toLocaleString()}`;
+      const submitBtn = document.getElementById('submitOrderBtn');
+      const refCode = 'PHS-' + Math.floor(1000 + Math.random() * 9000);
+      const orderSnapshot = {
+        ref: refCode,
+        name: document.getElementById('custName').value.trim(),
+        phone: document.getElementById('custPhone').value.trim(),
+        email: document.getElementById('custEmail').value.trim(),
+        city: document.getElementById('custCity').value.trim(),
+        address: document.getElementById('custAddress').value.trim(),
+        items: cart.map(item => ({ ...item })),
+        total: cart.reduce((sum, i) => sum + i.price, 0)
+      };
+      lastAttemptedOrder = orderSnapshot;
 
       if (window.location.protocol === 'file:') {
-        e.preventDefault();
-        const name = document.getElementById('custName').value;
-        const phone = document.getElementById('custPhone').value;
-        const city = document.getElementById('custCity').value;
-        const address = document.getElementById('custAddress').value;
-        const body = encodeURIComponent(
-          `New Order for Phr se\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\n\n` +
-          cart.map(i => `- ${i.title} (${i.size}): Rs. ${i.price}`).join('\n') +
-          `\nTotal: Rs. ${total.toLocaleString()}`
-        );
-        window.location.href = `mailto:ahmadhassan59348@gmail.com?subject=${encodeURIComponent('New Shoe Order — Phr se')}&body=${body}`;
-        showToast('Opening email client with your order...');
+        renderOrderFailure(orderSnapshot, 'Direct email submission requires hosting (like Vercel). You can still send your order instantly via your email app or copy the details below.');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="spinner"></span> Placing Your Order...';
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 12000);
+
+      try {
+        const payload = {
+          _subject: `New Shoe Order ${orderSnapshot.ref} — Phr se Store!`,
+          _template: 'table',
+          _captcha: 'false',
+          Order_Reference: orderSnapshot.ref,
+          Customer_Name: orderSnapshot.name,
+          Phone_Number: orderSnapshot.phone,
+          Customer_Email: orderSnapshot.email || 'Not provided',
+          City: orderSnapshot.city,
+          Delivery_Address: orderSnapshot.address,
+          Ordered_Items: orderSnapshot.items.map((i, idx) =>
+            `${idx + 1}. ${i.title} (${i.size}, Overall ${i.overall}/10) — Rs. ${i.price.toLocaleString()}`
+          ).join(' | '),
+          Total_Bill: `Rs. ${orderSnapshot.total.toLocaleString()}`
+        };
+
+        const response = await fetch(`https://formsubmit.co/ajax/${STORE_EMAIL}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+
+        clearTimeout(timeoutId);
+
+        let result = {};
+        try {
+          result = await response.json();
+        } catch (_) {}
+
+        if (!response.ok || result.success === 'false' || result.success === false) {
+          throw new Error(result.message || `Server returned status ${response.status}`);
+        }
+
+        cart = [];
+        updateCartBadge();
+        document.getElementById('orderForm').reset();
+        renderOrderSuccess(orderSnapshot);
+      } catch (err) {
+        clearTimeout(timeoutId);
+        const reason = err.name === 'AbortError'
+          ? 'The connection timed out after 12 seconds. Your bag is still saved.'
+          : 'We could not reach the order server right now. Your bag is still saved—no items were lost.';
+        renderOrderFailure(orderSnapshot, reason);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Submit Order';
+      }
+    }
+
+    function renderOrderSuccess(order) {
+      const itemsHtml = order.items.map(item => `
+        <div class="receipt-row">
+          <span><strong>${escapeHtml(item.title)}</strong> <small style="color: var(--text-muted);">(${escapeHtml(item.size)})</small></span>
+          <strong>Rs. ${item.price.toLocaleString()}</strong>
+        </div>
+      `).join('');
+
+      document.getElementById('orderStatusContainer').innerHTML = `
+        <div class="status-shell">
+          <div class="status-badge-brand"><span>Phr</span> se</div>
+          <div class="status-icon success">✓</div>
+          <h1 style="font-size: 2rem; margin-bottom: 8px;">Order Received, <em>Phr se</em>!</h1>
+          <p style="color: var(--text-muted); font-size: 0.96rem;">
+            Shukriya, <strong>${escapeHtml(order.name)}</strong>! Your pair reservation has been sent to our team. We will message you on <strong>${escapeHtml(order.phone)}</strong> shortly to confirm dispatch.
+          </p>
+          <div class="status-ref">Order Ref: ${escapeHtml(order.ref)}</div>
+
+          <div class="receipt-box">
+            <div class="receipt-row">
+              <span style="color: var(--text-muted);">Deliver To</span>
+              <strong>${escapeHtml(order.city)}</strong>
+            </div>
+            <div class="receipt-row">
+              <span style="color: var(--text-muted);">Address</span>
+              <span style="text-align: right; max-width: 65%;">${escapeHtml(order.address)}</span>
+            </div>
+            ${itemsHtml}
+            <div class="receipt-row" style="margin-top: 6px; padding-top: 10px; border-top: 1.5px solid var(--border-light); font-size: 1rem;">
+              <strong>Total Payable</strong>
+              <strong style="color: var(--accent-primary);">Rs. ${order.total.toLocaleString()}</strong>
+            </div>
+          </div>
+
+          <div class="status-actions">
+            <button class="btn-primary" onclick="navigateTo('shop')">Continue Shopping</button>
+            <button class="btn-outline" onclick="navigateTo('home')">Back to Home</button>
+          </div>
+        </div>
+      `;
+      navigateTo('order-status');
+    }
+
+    function renderOrderFailure(order, reason) {
+      document.getElementById('orderStatusContainer').innerHTML = `
+        <div class="status-shell is-error">
+          <div class="status-badge-brand"><span>Phr</span> se</div>
+          <div class="status-icon error">!</div>
+          <h1 style="font-size: 1.95rem; margin-bottom: 8px;">Order Not Sent Yet</h1>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Don't worry, <strong>${escapeHtml(order.name)}</strong>—your selected shoes (${order.items.length} ${order.items.length === 1 ? 'pair' : 'pairs'}, Rs. ${order.total.toLocaleString()}) are still safely in your bag.
+          </p>
+
+          <div class="error-detail-banner">
+            <strong>What happened:</strong> ${escapeHtml(reason)}
+          </div>
+
+          <div class="status-actions">
+            <button class="btn-primary" onclick="navigateTo('checkout')">Try Submitting Again</button>
+            <button class="btn-outline" onclick="sendOrderViaMailto()">Open Email App</button>
+            <button class="btn-outline" onclick="copyLastOrder()">Copy Order Details</button>
+          </div>
+        </div>
+      `;
+      navigateTo('order-status');
+    }
+
+    function sendOrderViaMailto() {
+      if (!lastAttemptedOrder) return;
+      const subject = encodeURIComponent(`New Shoe Order ${lastAttemptedOrder.ref} — Phr se`);
+      const body = encodeURIComponent(buildOrderPlainText(lastAttemptedOrder));
+      window.location.href = `mailto:${STORE_EMAIL}?subject=${subject}&body=${body}`;
+    }
+
+    async function copyLastOrder() {
+      if (!lastAttemptedOrder) return;
+      const text = buildOrderPlainText(lastAttemptedOrder);
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast('Order summary copied to clipboard!');
+      } catch (_) {
+        showToast('Could not copy automatically—use Open Email App instead.');
       }
     }
 
