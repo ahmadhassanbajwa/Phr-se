@@ -1,0 +1,2194 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Phr se — Curated Preloved Footwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #FFFDF9;
+      --bg-soft: #F6F3EC;
+      --card-bg: #FFFFFF;
+      --text-dark: #18181B;
+      --text-muted: #52525B;
+      --accent-primary: #FF5A36;
+      --accent-primary-hover: #E04422;
+      --accent-secondary: #00B894;
+      --accent-yellow: #FDCB6E;
+      --border-light: #E4E4E7;
+      --shadow-sm: 0 4px 14px rgba(24, 24, 27, 0.05);
+      --shadow-md: 0 14px 32px rgba(24, 24, 27, 0.1);
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .brand-logo {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    /* Navigation */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(255, 253, 249, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-light);
+      padding: 14px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .brand-logo span {
+      background: linear-gradient(135deg, #FF5A36, #FF8E53);
+      color: #fff;
+      padding: 2px 10px;
+      border-radius: 10px;
+      font-size: 1.35rem;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s ease;
+      padding: 6px 2px;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-primary);
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 2.5px;
+      background: var(--accent-primary);
+      border-radius: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cart-btn {
+      background: var(--text-dark);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .cart-btn:hover {
+      background: var(--accent-primary);
+      transform: translateY(-1px);
+    }
+
+    .cart-badge {
+      background: var(--accent-yellow);
+      color: var(--text-dark);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      color: var(--text-dark);
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      font-size: 1.25rem;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    /* Page Sections */
+    .page-section {
+      display: none;
+      padding: 36px 5% 76px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    .page-section.active {
+      display: block;
+      animation: pageEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageEnter {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 88% 18%, rgba(255, 203, 110, 0.48), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(0, 184, 148, 0.18), transparent 45%),
+        linear-gradient(125deg, #FFF2EC 0%, #E8F6FF 100%);
+      border-radius: var(--radius-lg);
+      padding: 58px 50px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 42px;
+      align-items: center;
+      margin-bottom: 44px;
+      border: 1px solid rgba(24, 24, 27, 0.06);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      color: var(--accent-primary);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+      line-height: 1.08;
+      margin-bottom: 18px;
+      color: var(--text-dark);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--accent-primary);
+    }
+
+    .hero p {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 30px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(24, 24, 27, 0.1);
+      flex-wrap: wrap;
+    }
+
+    .hero-stat strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.45rem;
+      color: var(--text-dark);
+    }
+
+    .hero-stat span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 8px 20px rgba(255, 90, 54, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--text-dark);
+      border: 1.5px solid var(--text-dark);
+      padding: 12px 24px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--text-dark);
+      color: #fff;
+    }
+
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .hero-card-float {
+      background: #fff;
+      padding: 14px;
+      border-radius: 22px;
+      box-shadow: var(--shadow-md);
+      transform: rotate(-2.5deg);
+      transition: transform 0.35s ease;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .hero-card-float:hover {
+      transform: rotate(0deg) scale(1.02);
+    }
+
+    .hero-card-float img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .hero-floating-pill {
+      position: absolute;
+      bottom: -14px;
+      left: 10px;
+      background: var(--text-dark);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Quick Vibe Strip on Home */
+    .vibe-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-bottom: 46px;
+    }
+
+    .vibe-card {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .vibe-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .vibe-card strong {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.08rem;
+    }
+
+    .vibe-card span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Catalog Header & Filters */
+    .catalog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 26px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 9px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: var(--bg-soft);
+      border: 1px solid var(--border-light);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill.active, .pill:hover {
+      background: var(--text-dark);
+      color: #fff;
+      border-color: var(--text-dark);
+    }
+
+    /* Product Grid */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .product-card.is-hidden-item {
+      display: none !important;
+    }
+
+    .card-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .condition-badge {
+      pointer-events: auto;
+      background: var(--accent-secondary);
+      color: #fff;
+      border: none;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0, 184, 148, 0.28);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .condition-badge:hover {
+      transform: scale(1.05);
+      filter: brightness(0.95);
+    }
+
+    /* Scrollable Multi-Photo Card Strip */
+    .card-img-wrap {
+      width: 100%;
+      height: 230px;
+      background: var(--bg-soft);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .card-scroll-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .card-scroll-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .card-scroll-track img {
+      flex: 0 0 100%;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      scroll-snap-align: start;
+      cursor: pointer;
+      display: block;
+    }
+
+    .card-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(6px);
+      z-index: 2;
+    }
+
+    .card-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      transition: width 0.2s ease, background 0.2s ease;
+    }
+
+    .card-dot.active {
+      width: 16px;
+      background: #fff;
+    }
+
+    .photo-count-pill {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(24, 24, 27, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      font-weight: 700;
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      cursor: pointer;
+    }
+
+    .card-title:hover {
+      color: var(--accent-primary);
+    }
+
+    .card-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .add-btn {
+      background: var(--text-dark);
+      color: #fff;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .add-btn:hover {
+      background: var(--accent-primary);
+    }
+
+    /* Product Detail View with 5-Photo Gallery */
+    .detail-box {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .detail-main-img {
+      width: 100%;
+      height: 410px;
+      object-fit: cover;
+      border-radius: var(--radius-md);
+      background: var(--bg-soft);
+      margin-bottom: 12px;
+    }
+
+    .thumb-strip {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+    }
+
+    .thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 68px;
+      padding: 0;
+      background: var(--bg-soft);
+      cursor: pointer;
+      opacity: 0.72;
+      transition: all 0.2s ease;
+    }
+
+    .thumb-btn.active, .thumb-btn:hover {
+      border-color: var(--accent-primary);
+      opacity: 1;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .detail-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .spec-item {
+      background: var(--bg-soft);
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+    }
+
+    .spec-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .spec-item.condition-tile {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #FFF2EC;
+      border: 1.5px solid rgba(255, 90, 54, 0.28);
+    }
+
+    .condition-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent-primary);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .condition-arrow-btn:hover {
+      background: var(--accent-primary-hover);
+      transform: translateX(2px);
+    }
+
+    /* Checkout */
+    .checkout-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .panel {
+      background: #fff;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      gap: 14px;
+    }
+
+    .cart-item img {
+      width: 68px;
+      height: 68px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .remove-btn {
+      background: #FEE2E2;
+      color: #DC2626;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-group input:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 28px;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 28px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      background: #FFF1EB;
+      color: var(--accent-primary);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    /* Condition Checklist Popup Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(24, 24, 27, 0.56);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 500;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeBackdrop 0.2s ease;
+    }
+
+    @keyframes fadeBackdrop {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 460px;
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      animation: popCard 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes popCard {
+      from { transform: scale(0.94); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border-light);
+      background: var(--bg-soft);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .checklist-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 13px 16px;
+      border-radius: 12px;
+      background: var(--bg-soft);
+      margin-bottom: 10px;
+    }
+
+    .checklist-row.overall {
+      background: #FFF2EC;
+      border: 1.5px solid rgba(255, 90, 54, 0.28);
+      margin-top: 6px;
+      margin-bottom: 0;
+    }
+
+    .score-pill {
+      background: var(--text-dark);
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
+
+    .checklist-row.overall .score-pill {
+      background: var(--accent-primary);
+    }
+
+    /* Footer */
+    footer {
+      background: #141417;
+      color: #A1A1AA;
+      padding: 56px 5% 28px;
+      margin-top: auto;
+    }
+
+    .footer-grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 0.9fr 1fr;
+      gap: 36px;
+      padding-bottom: 36px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .footer-brand {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .footer-title {
+      font-family: 'Outfit', sans-serif;
+      color: #fff;
+      font-size: 1.05rem;
+      margin-bottom: 14px;
+    }
+
+    .footer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .footer-nav button {
+      background: none;
+      border: none;
+      color: #D4D4D8;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 0;
+      transition: color 0.2s ease, transform 0.15s ease;
+    }
+
+    .footer-nav button:hover {
+      color: var(--accent-primary);
+      transform: translateX(3px);
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .social-icon-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      color: #fff;
+      text-decoration: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .social-icon-btn:hover {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .social-icon-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    .footer-bottom {
+      max-width: 1360px;
+      margin: 22px auto 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--text-dark);
+      color: #fff;
+      padding: 13px 20px;
+      border-radius: 12px;
+      font-weight: 600;
+      box-shadow: var(--shadow-md);
+      transform: translateY(120px);
+      opacity: 0;
+      transition: all 0.28s ease;
+      z-index: 900;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .vibe-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero, .detail-box, .checkout-layout, .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding: 36px 24px;
+      }
+      .detail-box {
+        padding: 22px;
+      }
+      .detail-main-img {
+        height: 300px;
+      }
+      .menu-toggle {
+        display: inline-flex;
+      }
+      .header-right {
+        position: static;
+        gap: 10px;
+      }
+      nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg-main);
+        border-bottom: 1px solid var(--border-light);
+        padding: 16px 5%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        box-shadow: var(--shadow-md);
+      }
+      nav.open {
+        display: flex;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .vibe-strip {
+        grid-template-columns: 1fr;
+      }
+      .thumb-strip {
+        gap: 6px;
+      }
+      .thumb-btn {
+        height: 52px;
+      }
+      .cart-btn {
+        padding: 9px 13px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="brand-logo" onclick="navigateTo('home')">
+      <span>Phr</span> se
+    </div>
+
+    <div class="header-right">
+      <nav id="mobileNav">
+        <button class="nav-link active" data-target="home" onclick="navigateTo('home')">Home</button>
+        <button class="nav-link" data-target="shop" onclick="navigateTo('shop')">Shop All</button>
+        <button class="nav-link" data-target="about" onclick="navigateTo('about')">Condition Guide</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" onclick="navigateTo('checkout')">
+          Bag <span class="cart-badge" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" aria-label="Toggle navigation" onclick="toggleMobileMenu()">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGE 1: HOME -->
+    <section id="page-home" class="page-section active">
+      <div class="hero">
+        <div>
+          <div class="hero-tag">Second Life • First-Class Style</div>
+          <h1>Step Into Iconic Kicks, <em>Phr se</em>.</h1>
+          <p>Handpicked, sanitized preloved sneakers, runners, and boots at honest prices. Every pair is 1-of-1—inspect our 4-point condition checklist before you claim yours.</p>
+          <div class="hero-actions">
+            <button class="btn-primary" onclick="navigateTo('shop')">Explore Collection</button>
+            <button class="btn-outline" onclick="navigateTo('about')">How We Grade</button>
+          </div>
+          <div class="hero-stats">
+            <div class="hero-stat"><strong>20</strong><span>Curated Pairs</span></div>
+            <div class="hero-stat"><strong>4-Point</strong><span>Sole &amp; Upper Check</span></div>
+            <div class="hero-stat"><strong>Up to 5</strong><span>Angles Per Shoe</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card-float">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=900&q=80" alt="Featured Phr se sneaker">
+          </div>
+          <div class="hero-floating-pill">1-of-1 Verified Drop</div>
+        </div>
+      </div>
+
+      <div class="vibe-strip">
+        <div class="vibe-card" onclick="goToCategory('Sneakers')">
+          <div><strong>Sneakers</strong><span>Street classics &amp; lows</span></div>
+          <span>→</span>
+        </div>
+        <div class="vibe-card" onclick="goToCategory('Running')">
+          <div><strong>Running</strong><span>Daily miles &amp; knit</span></div>
+          <span>→</span>
+        </div>
+        <div class="vibe-card" onclick="goToCategory('Casual')">
+          <div><strong>Casual &amp; Retro</strong><span>Canvas &amp; suede</span></div>
+          <span>→</span>
+        </div>
+        <div class="vibe-card" onclick="goToCategory('Boots')">
+          <div><strong>High-Tops &amp; Boots</strong><span>Structured pairs</span></div>
+          <span>→</span>
+        </div>
+      </div>
+
+      <div class="catalog-header">
+        <div>
+          <h2>Fresh On The Rack</h2>
+          <p style="color: var(--text-muted); font-size: 0.94rem;">Swipe photos inside any card or tap its overall rating pill for the checklist.</p>
+        </div>
+        <button class="btn-outline" onclick="navigateTo('shop')">View All Shoes →</button>
+      </div>
+
+      <div class="product-grid" id="homeFeaturedGrid"></div>
+    </section>
+
+    <!-- PAGE 2: SHOP CATALOG (20 STATIC HARDCODED CARDS) -->
+    <section id="page-shop" class="page-section">
+      <div class="catalog-header">
+        <div>
+          <h1>All Preloved Shoes</h1>
+          <p style="color: var(--text-muted);">Edit the 20 hardcoded cards below with your photos (up to 5 per shoe) and ratings.</p>
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" onclick="filterCategory('all', this)">All Pairs</button>
+          <button class="pill" onclick="filterCategory('Sneakers', this)">Sneakers</button>
+          <button class="pill" onclick="filterCategory('Running', this)">Running</button>
+          <button class="pill" onclick="filterCategory('Casual', this)">Casual</button>
+          <button class="pill" onclick="filterCategory('Boots', this)">Boots</button>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           20 STATIC PRODUCT CARDS
+           - data-images: up to 5 comma-separated image URLs
+           - data-outer, data-inner, data-upper, data-overall: ratings out of 10
+           - data-visible: "true" or "false" to control visibility
+      ====================================================================== -->
+      <div class="product-grid" id="allProductsGrid">
+
+        <!-- PRODUCT 1 -->
+        <article class="product-card" data-id="1" data-category="Sneakers" data-size="UK 9 / EU 43" data-price="6500" data-visible="true"
+          data-outer="9.5" data-inner="9.5" data-upper="9.5" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80,https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80,https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80" alt="Nike Air Max Crimson Edition">
+            </div>
+            <span class="photo-count-pill">1 / 3</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sneakers</span><span>UK 9 / EU 43</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Nike Air Max Crimson Edition</h3>
+            <p class="card-desc">Crisp mesh upper, zero heel drag, original insoles intact.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 6,500</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 2 -->
+        <article class="product-card" data-id="2" data-category="Casual" data-size="UK 8 / EU 42" data-price="4800" data-visible="true"
+          data-outer="8.8" data-inner="9.2" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80,https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=600&q=80" alt="Vans Classic Checkerboard">
+            </div>
+            <span class="photo-count-pill">1 / 2</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Casual</span><span>UK 8 / EU 42</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Vans Classic Checkerboard</h3>
+            <p class="card-desc">Suede and canvas build with clean waffle outsoles.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 4,800</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 3 -->
+        <article class="product-card" data-id="3" data-category="Running" data-size="UK 10 / EU 44" data-price="7200" data-visible="true"
+          data-outer="9.4" data-inner="9.6" data-upper="9.5" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80,https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=600&q=80" alt="Nike Zoom Pegasus Volt">
+            </div>
+            <span class="photo-count-pill">1 / 2</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Running</span><span>UK 10 / EU 44</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Nike Zoom Pegasus Volt</h3>
+            <p class="card-desc">Featherlight cushioning, barely worn indoors.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 7,200</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 4 -->
+        <article class="product-card" data-id="4" data-category="Sneakers" data-size="UK 8.5 / EU 42.5" data-price="5900" data-visible="true"
+          data-outer="8.4" data-inner="8.8" data-upper="8.3" data-overall="8.5"
+          data-images="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 8.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=600&q=80" alt="Court Low Tan Leather">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sneakers</span><span>UK 8.5 / EU 42.5</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Court Low Tan Leather</h3>
+            <p class="card-desc">Supple full-grain leather with minor natural creasing.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 5,900</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 5 -->
+        <article class="product-card" data-id="5" data-category="Boots" data-size="UK 9 / EU 43" data-price="8400" data-visible="true"
+          data-outer="9.0" data-inner="9.0" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?auto=format&fit=crop&w=600&q=80" alt="Puma RS-X Chunky Frost">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Boots</span><span>UK 9 / EU 43</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Puma RS-X Chunky Frost</h3>
+            <p class="card-desc">Bold retro silhouette, deep tread life remaining.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 8,400</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 6 -->
+        <article class="product-card" data-id="6" data-category="Sneakers" data-size="UK 7.5 / EU 41" data-price="7800" data-visible="true"
+          data-outer="9.5" data-inner="9.4" data-upper="9.6" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80" alt="Nike AF1 Shadow Pastel">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sneakers</span><span>UK 7.5 / EU 41</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Nike AF1 Shadow Pastel</h3>
+            <p class="card-desc">Layered pastel overlays, spotless white midsole.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 7,800</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 7 -->
+        <article class="product-card" data-id="7" data-category="Running" data-size="UK 9 / EU 43" data-price="6200" data-visible="true"
+          data-outer="8.9" data-inner="9.1" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1551107696-a4b0c5a0d9a2?auto=format&fit=crop&w=600&q=80" alt="New Balance 574 Heritage">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Running</span><span>UK 9 / EU 43</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">New Balance 574 Heritage</h3>
+            <p class="card-desc">Iconic grey suede &amp; mesh daily comfort runner.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 6,200</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 8 -->
+        <article class="product-card" data-id="8" data-category="Casual" data-size="UK 8 / EU 42" data-price="4200" data-visible="true"
+          data-outer="8.5" data-inner="8.6" data-upper="8.4" data-overall="8.5"
+          data-images="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 8.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1607522370275-f14206abe5d3?auto=format&fit=crop&w=600&q=80" alt="Converse Chuck 70 High">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Casual</span><span>UK 8 / EU 42</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Converse Chuck 70 High</h3>
+            <p class="card-desc">Heavyweight canvas with vintage egret foxing tape.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 4,200</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 9 -->
+        <article class="product-card" data-id="9" data-category="Sneakers" data-size="UK 10 / EU 44" data-price="8900" data-visible="true"
+          data-outer="9.5" data-inner="9.5" data-upper="9.5" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1584735175315-9d5df23860e6?auto=format&fit=crop&w=600&q=80" alt="Air Jordan 1 Low Gym Red">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sneakers</span><span>UK 10 / EU 44</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Air Jordan 1 Low Gym Red</h3>
+            <p class="card-desc">Crisp toe box, stitched Wings logo, verified authentic.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 8,900</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 10 -->
+        <article class="product-card" data-id="10" data-category="Running" data-size="UK 8.5 / EU 42.5" data-price="6800" data-visible="true"
+          data-outer="9.0" data-inner="9.2" data-upper="8.8" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=600&q=80" alt="Adidas Ultraboost DNA">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Running</span><span>UK 8.5 / EU 42.5</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Adidas Ultraboost DNA</h3>
+            <p class="card-desc">Responsive Boost midsole with Continental rubber grip.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 6,800</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 11 -->
+        <article class="product-card" data-id="11" data-category="Casual" data-size="UK 7 / EU 40.5" data-price="5100" data-visible="true"
+          data-outer="9.0" data-inner="9.0" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?auto=format&fit=crop&w=600&q=80" alt="Reebok Classic Colorblock">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Casual</span><span>UK 7 / EU 40.5</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Reebok Classic Colorblock</h3>
+            <p class="card-desc">Vibrant 90s palette with plush EVA foam midsole.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 5,100</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 12 -->
+        <article class="product-card" data-id="12" data-category="Boots" data-size="UK 9.5 / EU 43.5" data-price="9200" data-visible="true"
+          data-outer="9.1" data-inner="8.9" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1605348532760-6753d2c43329?auto=format&fit=crop&w=600&q=80" alt="Nike Blazer Mid '77 Vintage">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Boots</span><span>UK 9.5 / EU 43.5</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Nike Blazer Mid '77 Vintage</h3>
+            <p class="card-desc">Exposed foam tongue, suede toe accents, clean laces.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 9,200</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 13 -->
+        <article class="product-card" data-id="13" data-category="Sneakers" data-size="UK 8 / EU 42" data-price="5500" data-visible="true"
+          data-outer="8.4" data-inner="8.7" data-upper="8.4" data-overall="8.5"
+          data-images="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 8.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1512374382149-233c42b6a83b?auto=format&fit=crop&w=600&q=80" alt="Stan Smith Triple White">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sneakers</span><span>UK 8 / EU 42</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Stan Smith Triple White</h3>
+            <p class="card-desc">Timeless everyday essential, freshly sanitized.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 5,500</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 14 -->
+        <article class="product-card" data-id="14" data-category="Running" data-size="UK 9 / EU 43" data-price="7400" data-visible="true"
+          data-outer="9.5" data-inner="9.5" data-upper="9.5" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?auto=format&fit=crop&w=600&q=80" alt="Nike Free RN Flyknit">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Running</span><span>UK 9 / EU 43</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Nike Free RN Flyknit</h3>
+            <p class="card-desc">Sock-like breathable knit upper, ultra-flexible sole.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 7,400</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 15 -->
+        <article class="product-card" data-id="15" data-category="Casual" data-size="UK 10.5 / EU 44.5" data-price="5700" data-visible="true"
+          data-outer="8.9" data-inner="9.0" data-upper="9.1" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1520256862855-398228c41684?auto=format&fit=crop&w=600&q=80" alt="Adidas Gazelle Royal Blue">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Casual</span><span>UK 10.5 / EU 44.5</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Adidas Gazelle Royal Blue</h3>
+            <p class="card-desc">Rich brushed suede with serrated white 3-Stripes.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 5,700</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 16 -->
+        <article class="product-card" data-id="16" data-category="Boots" data-size="UK 9 / EU 43" data-price="9500" data-visible="true"
+          data-outer="9.2" data-inner="8.8" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1520639888713-7851133b1ed0?auto=format&fit=crop&w=600&q=80" alt="Timberland 6-Inch Wheat">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Boots</span><span>UK 9 / EU 43</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Timberland 6-Inch Wheat</h3>
+            <p class="card-desc">Waterproof nubuck leather, padded collar, lug sole.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 9,500</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 17 -->
+        <article class="product-card" data-id="17" data-category="Sneakers" data-size="UK 8 / EU 42" data-price="8100" data-visible="true"
+          data-outer="9.5" data-inner="9.5" data-upper="9.5" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?auto=format&fit=crop&w=600&q=80" alt="Nike Dunk Low Retro Orange">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Sneakers</span><span>UK 8 / EU 42</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Nike Dunk Low Retro Orange</h3>
+            <p class="card-desc">Vibrant varsity overlays, zero star loss on outsole.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 8,100</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 18 -->
+        <article class="product-card" data-id="18" data-category="Running" data-size="UK 7.5 / EU 41" data-price="5400" data-visible="true"
+          data-outer="8.5" data-inner="8.5" data-upper="8.5" data-overall="8.5"
+          data-images="https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 8.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1562183241-b937e95585b6?auto=format&fit=crop&w=600&q=80" alt="ASICS Gel-Kayano Trainer">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Running</span><span>UK 7.5 / EU 41</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">ASICS Gel-Kayano Trainer</h3>
+            <p class="card-desc">Supportive stability runner with classic cage stripes.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 5,400</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 19 -->
+        <article class="product-card" data-id="19" data-category="Casual" data-size="UK 9 / EU 43" data-price="4900" data-visible="true"
+          data-outer="9.0" data-inner="9.0" data-upper="9.0" data-overall="9.0"
+          data-images="https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1575537302964-96cd47c06b1b?auto=format&fit=crop&w=600&q=80" alt="New Balance 327 Scarlet">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Casual</span><span>UK 9 / EU 43</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">New Balance 327 Scarlet</h3>
+            <p class="card-desc">Oversized N branding with trail-inspired studded heel.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 4,900</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- PRODUCT 20 -->
+        <article class="product-card" data-id="20" data-category="Boots" data-size="UK 8.5 / EU 42.5" data-price="8700" data-visible="true"
+          data-outer="9.4" data-inner="9.5" data-upper="9.6" data-overall="9.5"
+          data-images="https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=800&q=80">
+          <div class="card-badges">
+            <button class="condition-badge" onclick="openConditionModal(this.closest('.product-card'))">Overall: 9.5/10</button>
+          </div>
+          <div class="card-img-wrap">
+            <div class="card-scroll-track" onclick="openProductDetail(this.closest('.product-card'))">
+              <img src="https://images.unsplash.com/photo-1603808033192-082d6919d3e1?auto=format&fit=crop&w=600&q=80" alt="Clarks Desert Boot Sand">
+            </div>
+            <span class="photo-count-pill">1 / 1</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta"><span>Boots</span><span>UK 8.5 / EU 42.5</span></div>
+            <h3 class="card-title" onclick="openProductDetail(this.closest('.product-card'))">Clarks Desert Boot Sand</h3>
+            <p class="card-desc">Genuine crepe rubber outsole, buttery suede upper.</p>
+            <div class="card-footer">
+              <span class="price">Rs. 8,700</span>
+              <button class="add-btn" onclick="addToCartFromCard(this.closest('.product-card'))">+ Add</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- PAGE 3: PRODUCT DETAIL VIEW -->
+    <section id="page-detail" class="page-section">
+      <button class="btn-outline" style="margin-bottom: 22px;" onclick="navigateTo('shop')">← Back to All Shoes</button>
+      <div class="detail-box" id="detailContainer"></div>
+    </section>
+
+    <!-- PAGE 4: BAG & EMAIL CHECKOUT -->
+    <section id="page-checkout" class="page-section">
+      <h1 style="margin-bottom: 24px;">Your Bag &amp; Order</h1>
+      <div class="checkout-layout">
+        <div class="panel">
+          <h3 style="margin-bottom: 14px;">Selected Pairs</h3>
+          <div id="cartItemsList">
+            <p style="color: var(--text-muted);">Your bag is empty. Pick a pair from the shop!</p>
+          </div>
+          <div style="margin-top: 20px; padding-top: 16px; border-top: 2px solid var(--border-light); display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 800;">
+            <span>Total Amount:</span>
+            <span id="cartTotal">Rs. 0</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="margin-bottom: 6px;">Order via Email</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 18px;">
+            Your order details are sent straight to <strong>ahmadhassan59348@gmail.com</strong>.
+          </p>
+
+          <form id="orderForm" action="https://formsubmit.co/ahmadhassan59348@gmail.com" method="POST" onsubmit="handleOrderSubmit(event)">
+            <input type="hidden" name="_subject" value="New Shoe Order — Phr se Store!">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="Ordered_Items" id="hiddenOrderItems">
+            <input type="hidden" name="Total_Bill" id="hiddenOrderTotal">
+
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" name="Customer_Name" id="custName" required placeholder="e.g. Bilal Ahmed">
+            </div>
+
+            <div class="form-group">
+              <label>Phone / WhatsApp Number *</label>
+              <input type="tel" name="Phone_Number" id="custPhone" required placeholder="e.g. 0300-1234567">
+            </div>
+
+            <div class="form-group">
+              <label>Email (Optional)</label>
+              <input type="email" name="Customer_Email" id="custEmail" placeholder="you@example.com">
+            </div>
+
+            <div class="form-group">
+              <label>City *</label>
+              <input type="text" name="City" id="custCity" required placeholder="e.g. Lahore, Sargodha, Islamabad">
+            </div>
+
+            <div class="form-group">
+              <label>Delivery Address *</label>
+              <textarea name="Delivery_Address" id="custAddress" rows="3" required placeholder="House #, Street, Sector / Area"></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width: 100%;">Submit Order</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: CONDITION GUIDE -->
+    <section id="page-about" class="page-section">
+      <div style="max-width: 760px;">
+        <span class="hero-tag">Transparent Grading</span>
+        <h1 style="font-size: 2.4rem; margin-bottom: 12px;">Our 4-Point Condition Checklist</h1>
+        <p style="color: var(--text-muted); font-size: 1.04rem;">
+          Instead of a vague single score, every <strong>Phr se</strong> pair is checked across four areas out of 10. Click the green badge on any shoe card—or the arrow on the Overall Condition tile—to inspect its breakdown in a popup.
+        </p>
+      </div>
+
+      <div class="about-grid">
+        <div class="feature-card">
+          <div class="feature-icon">1–2</div>
+          <h3>Outer Sole &amp; Inner Sole</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 8px;">We inspect heel drag, traction depth, midsole cleanliness, and footbed cushioning.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">3</div>
+          <h3>Upper &amp; Stitching</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 8px;">We check leather, suede, mesh, eyelets, and seams for scuffs, creasing, or pulls.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">4</div>
+          <h3>Overall Condition</h3>
+          <p style="color: var(--text-muted); font-size: 0.92rem; margin-top: 8px;">Summarizes wear balance and value so you know exactly how the pair presents on foot.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Condition Checklist Popup Modal -->
+  <div class="modal-backdrop" id="conditionModal" onclick="closeConditionModalOnBackdrop(event)">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalShoeTitle">
+      <button class="modal-close" aria-label="Close checklist" onclick="closeConditionModal()">✕</button>
+      <span class="hero-tag" style="margin-bottom: 8px;">Condition Checklist</span>
+      <h2 id="modalShoeTitle" style="font-size: 1.45rem; margin-bottom: 4px;">Shoe Title</h2>
+      <p id="modalShoeMeta" style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 18px;"></p>
+
+      <div class="checklist-row">
+        <strong>1. Outer Sole</strong>
+        <span class="score-pill" id="scoreOuter">- / 10</span>
+      </div>
+      <div class="checklist-row">
+        <strong>2. Inner Sole</strong>
+        <span class="score-pill" id="scoreInner">- / 10</span>
+      </div>
+      <div class="checklist-row">
+        <strong>3. Upper</strong>
+        <span class="score-pill" id="scoreUpper">- / 10</span>
+      </div>
+      <div class="checklist-row overall">
+        <strong>4. Overall Condition</strong>
+        <span class="score-pill" id="scoreOverall">- / 10</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">Phr se</div>
+        <p style="font-size: 0.92rem; line-height: 1.7; max-width: 390px;">
+          Phr se is a curated preloved footwear storefront giving authentic sneakers, runners, and boots a second life. Every pair is sanitized, photographed from multiple angles, and graded on a 4-point checklist.
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-title">Navigation</div>
+        <div class="footer-nav">
+          <button onclick="navigateTo('home')">Home</button>
+          <button onclick="navigateTo('shop')">Shop All (20)</button>
+          <button onclick="navigateTo('about')">Condition Guide</button>
+          <button onclick="navigateTo('checkout')">Shopping Bag</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social Media</div>
+        <div class="social-links">
+          <a class="social-icon-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3Z"/>
+            </svg>
+          </a>
+          <a class="social-icon-btn" href="https://tiktok.com" target="_blank" rel="noopener" aria-label="TikTok">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1Z"/>
+            </svg>
+          </a>
+          <a class="social-icon-btn" href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+            </svg>
+          </a>
+          <a class="social-icon-btn" href="mailto:ahmadhassan59348@gmail.com" aria-label="Email">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2m0 2v.4l8 5 8-5V8H4m16 8v-5.2l-7.4 4.62a1 1 0 0 1-1.2 0L4 10.8V16h16Z"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© <span id="yearNow"></span> Phr se Footwear. All rights reserved.</span>
+      <span>Orders sent to ahmadhassan59348@gmail.com</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast">Updated!</div>
+
+  <script>
+    let cart = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('yearNow').textContent = new Date().getFullYear();
+      hydrateCardGalleries(document);
+      applyCardVisibility();
+      syncHomeFeatured();
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById('page-' + pageId).classList.add('active');
+
+      document.querySelectorAll('.nav-link').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.target === pageId);
+      });
+
+      document.getElementById('mobileNav').classList.remove('open');
+
+      if (pageId === 'home') syncHomeFeatured();
+      if (pageId === 'checkout') renderCart();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToCategory(category) {
+      navigateTo('shop');
+      const pill = Array.from(document.querySelectorAll('.pill')).find(p => p.textContent.trim().startsWith(category));
+      if (pill) filterCategory(category, pill);
+    }
+
+    function getCardImages(card) {
+      const raw = (card.dataset.images || card.querySelector('img').src)
+        .split(',')
+        .map(u => u.trim())
+        .filter(Boolean);
+      return raw.slice(0, 5);
+    }
+
+    function hydrateCardGalleries(root) {
+      root.querySelectorAll('.product-card').forEach(card => {
+        const images = getCardImages(card);
+        const track = card.querySelector('.card-scroll-track');
+        const wrap = card.querySelector('.card-img-wrap');
+        const pill = card.querySelector('.photo-count-pill');
+        const title = card.querySelector('.card-title')?.textContent.trim() || 'Shoe';
+
+        if (!track || !wrap) return;
+
+        track.innerHTML = images.map((url, idx) =>
+          `<img src="${url}" alt="${title} photo ${idx + 1}" loading="lazy">`
+        ).join('');
+
+        let dots = wrap.querySelector('.card-dots');
+        if (!dots) {
+          dots = document.createElement('div');
+          dots.className = 'card-dots';
+          wrap.appendChild(dots);
+        }
+
+        dots.innerHTML = images.map((_, idx) =>
+          `<span class="card-dot ${idx === 0 ? 'active' : ''}"></span>`
+        ).join('');
+
+        dots.style.display = images.length > 1 ? 'flex' : 'none';
+        if (pill) pill.textContent = `1 / ${images.length}`;
+
+        let dragMoved = false;
+        let pointerDown = false;
+        let startX = 0;
+        let startScroll = 0;
+
+        track.onpointerdown = e => {
+          pointerDown = true;
+          dragMoved = false;
+          startX = e.clientX;
+          startScroll = track.scrollLeft;
+        };
+
+        track.onpointermove = e => {
+          if (!pointerDown) return;
+          const dx = e.clientX - startX;
+          if (Math.abs(dx) > 6) dragMoved = true;
+          track.scrollLeft = startScroll - dx;
+        };
+
+        track.onpointerup = track.onpointercancel = () => {
+          pointerDown = false;
+        };
+
+        track.onclick = () => {
+          if (!dragMoved) openProductDetail(card);
+        };
+
+        track.onscroll = () => {
+          const width = track.clientWidth || 1;
+          const index = Math.min(images.length - 1, Math.max(0, Math.round(track.scrollLeft / width)));
+          dots.querySelectorAll('.card-dot').forEach((dot, idx) => {
+            dot.classList.toggle('active', idx === index);
+          });
+          if (pill) pill.textContent = `${index + 1} / ${images.length}`;
+        };
+      });
+    }
+
+    function applyCardVisibility() {
+      document.querySelectorAll('#allProductsGrid .product-card').forEach(card => {
+        const visible = card.dataset.visible !== 'false';
+        card.classList.toggle('is-hidden-item', !visible);
+      });
+    }
+
+    function syncHomeFeatured() {
+      const homeGrid = document.getElementById('homeFeaturedGrid');
+      homeGrid.innerHTML = '';
+      const visibleCards = Array.from(document.querySelectorAll('#allProductsGrid .product-card'))
+        .filter(c => c.dataset.visible !== 'false');
+
+      visibleCards.slice(0, 8).forEach(card => {
+        homeGrid.appendChild(card.cloneNode(true));
+      });
+      hydrateCardGalleries(homeGrid);
+    }
+
+    function filterCategory(category, pillBtn) {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pillBtn.classList.add('active');
+
+      document.querySelectorAll('#allProductsGrid .product-card').forEach(card => {
+        const match = category === 'all' || card.dataset.category === category;
+        card.style.display = match ? '' : 'none';
+      });
+    }
+
+    /* Condition Checklist Popup */
+    function openConditionModal(card) {
+      const title = card.querySelector('.card-title').textContent.trim();
+      const category = card.dataset.category;
+      const size = card.dataset.size;
+
+      document.getElementById('modalShoeTitle').textContent = title;
+      document.getElementById('modalShoeMeta').textContent = `${category} • ${size}`;
+      document.getElementById('scoreOuter').textContent = `${card.dataset.outer} / 10`;
+      document.getElementById('scoreInner').textContent = `${card.dataset.inner} / 10`;
+      document.getElementById('scoreUpper').textContent = `${card.dataset.upper} / 10`;
+      document.getElementById('scoreOverall').textContent = `${card.dataset.overall} / 10`;
+
+      document.getElementById('conditionModal').classList.add('open');
+    }
+
+    function closeConditionModal() {
+      document.getElementById('conditionModal').classList.remove('open');
+    }
+
+    function closeConditionModalOnBackdrop(e) {
+      if (e.target.id === 'conditionModal') closeConditionModal();
+    }
+
+    /* Product Detail with 5-Image Switcher */
+    function openProductDetail(card) {
+      const data = extractProductData(card);
+      const images = getCardImages(card);
+
+      const thumbsHtml = images.map((url, idx) => `
+        <button class="thumb-btn ${idx === 0 ? 'active' : ''}" onclick="switchDetailPhoto('${url}', this)">
+          <img src="${url}" alt="${data.title} view ${idx + 1}">
+        </button>
+      `).join('');
+
+      document.getElementById('detailContainer').innerHTML = `
+        <div>
+          <img id="detailMainImg" class="detail-main-img" src="${images[0]}" alt="${data.title}">
+          <div class="thumb-strip">${thumbsHtml}</div>
+        </div>
+        <div>
+          <span class="hero-tag">${data.category} • Overall ${data.overall}/10</span>
+          <h1 style="font-size: 2.1rem; margin-bottom: 10px;">${data.title}</h1>
+          <div class="price" style="font-size: 1.75rem; color: var(--accent-primary); margin-bottom: 14px;">Rs. ${data.price.toLocaleString()}</div>
+          <p style="color: var(--text-muted); margin-bottom: 18px;">${data.desc}</p>
+
+          <div class="detail-specs">
+            <div class="spec-item"><span>Size</span><strong>${data.size}</strong></div>
+            <div class="spec-item condition-tile">
+              <div>
+                <span>Overall Condition</span>
+                <strong>${data.overall} / 10</strong>
+              </div>
+              <button class="condition-arrow-btn" aria-label="View full condition checklist" onclick='openConditionById("${data.id}")'>→</button>
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 22px;">
+            <button class="btn-primary" onclick='addProductObject(${JSON.stringify(data)})'>Add to Bag</button>
+          </div>
+        </div>
+      `;
+      navigateTo('detail');
+    }
+
+    function switchDetailPhoto(url, btn) {
+      document.getElementById('detailMainImg').src = url;
+      document.querySelectorAll('.thumb-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openConditionById(id) {
+      const card = document.querySelector(`#allProductsGrid .product-card[data-id="${id}"]`);
+      if (card) openConditionModal(card);
+    }
+
+    function extractProductData(card) {
+      const imgs = getCardImages(card);
+      return {
+        id: card.dataset.id,
+        category: card.dataset.category,
+        size: card.dataset.size,
+        outer: card.dataset.outer,
+        inner: card.dataset.inner,
+        upper: card.dataset.upper,
+        overall: card.dataset.overall,
+        price: parseInt(card.dataset.price, 10),
+        title: card.querySelector('.card-title').textContent.trim(),
+        desc: card.querySelector('.card-desc').textContent.trim(),
+        img: imgs[0]
+      };
+    }
+
+    /* Bag */
+    function addToCartFromCard(card) {
+      addProductObject(extractProductData(card));
+    }
+
+    function addProductObject(item) {
+      if (cart.some(i => i.id === item.id)) {
+        showToast('This pair is already in your bag.');
+        return;
+      }
+      cart.push(item);
+      updateCartBadge();
+      showToast(`Added "${item.title}" to bag.`);
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(i => i.id !== id);
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById('cartCount').textContent = cart.length;
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cartItemsList');
+      const totalEl = document.getElementById('cartTotal');
+
+      if (!cart.length) {
+        list.innerHTML = '<p style="color: var(--text-muted);">Your bag is empty. Pick a pair from the shop!</p>';
+        totalEl.textContent = 'Rs. 0';
+        return;
+      }
+
+      let total = 0;
+      list.innerHTML = cart.map(item => {
+        total += item.price;
+        return `
+          <div class="cart-item">
+            <img src="${item.img}" alt="${item.title}">
+            <div style="flex-grow: 1;">
+              <strong>${item.title}</strong>
+              <div style="font-size: 0.82rem; color: var(--text-muted);">Size: ${item.size} • Overall: ${item.overall}/10</div>
+              <div style="font-weight: 700; color: var(--accent-primary);">Rs. ${item.price.toLocaleString()}</div>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart('${item.id}')">Remove</button>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = 'Rs. ' + total.toLocaleString();
+    }
+
+    function handleOrderSubmit(e) {
+      if (!cart.length) {
+        e.preventDefault();
+        showToast('Add at least one pair to your bag first.');
+        return;
+      }
+
+      const total = cart.reduce((sum, i) => sum + i.price, 0);
+      const summary = cart.map((i, idx) =>
+        `${idx + 1}. ${i.title} (${i.size}, Overall ${i.overall}/10) — Rs. ${i.price.toLocaleString()}`
+      ).join(' | ');
+
+      document.getElementById('hiddenOrderItems').value = summary;
+      document.getElementById('hiddenOrderTotal').value = `Rs. ${total.toLocaleString()}`;
+
+      if (window.location.protocol === 'file:') {
+        e.preventDefault();
+        const name = document.getElementById('custName').value;
+        const phone = document.getElementById('custPhone').value;
+        const city = document.getElementById('custCity').value;
+        const address = document.getElementById('custAddress').value;
+        const body = encodeURIComponent(
+          `New Order for Phr se\nName: ${name}\nPhone: ${phone}\nCity: ${city}\nAddress: ${address}\n\n` +
+          cart.map(i => `- ${i.title} (${i.size}): Rs. ${i.price}`).join('\n') +
+          `\nTotal: Rs. ${total.toLocaleString()}`
+        );
+        window.location.href = `mailto:ahmadhassan59348@gmail.com?subject=${encodeURIComponent('New Shoe Order — Phr se')}&body=${body}`;
+        showToast('Opening email client with your order...');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
